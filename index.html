@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little something for Clafa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6EE;
+    --blush:#FFC6D3;
+    --coral:#FF8FA3;
+    --plum:#3B2440;
+    --gold:#F3B94F;
+    --soft-white:#FFFDFB;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,198,211,0.55), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(243,185,79,0.35), transparent 50%),
+      var(--cream);
+    color:var(--plum);
+    overflow-x:hidden;
+  }
+
+  #app{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .page{
+    width:100%;
+    max-width:480px;
+    text-align:center;
+    animation:fadeIn 0.6s ease both;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  h1{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:clamp(28px, 7vw, 42px);
+    margin:0 0 8px 0;
+    color:var(--plum);
+  }
+
+  p.sub{
+    font-size:16px;
+    color:#6a5570;
+    margin:0 0 36px 0;
+  }
+
+  .emoji-hero{
+    font-size:96px;
+    line-height:1;
+    display:inline-block;
+    margin-bottom:18px;
+    transform-origin:70% 70%;
+  }
+
+  .wave{
+    animation:wave 1.4s infinite;
+  }
+
+  @keyframes wave{
+    0%,60%,100%{transform:rotate(0deg);}
+    10%{transform:rotate(16deg);}
+    20%{transform:rotate(-8deg);}
+    30%{transform:rotate(16deg);}
+    40%{transform:rotate(-4deg);}
+    50%{transform:rotate(10deg);}
+  }
+
+  .shake-head{
+    animation:shakeHead 1s infinite;
+  }
+
+  @keyframes shakeHead{
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-14deg);}
+    75%{transform:rotate(14deg);}
+  }
+
+  button{
+    font-family:'Fredoka', sans-serif;
+    font-weight:500;
+    font-size:18px;
+    padding:16px 34px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg, var(--coral), var(--blush));
+    color:var(--soft-white);
+    box-shadow:0 10px 24px rgba(255,143,163,0.4);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    margin:6px;
+  }
+
+  button:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 14px 28px rgba(255,143,163,0.5);
+  }
+
+  button:active{
+    transform:translateY(0) scale(0.97);
+  }
+
+  button.ghost{
+    background:transparent;
+    color:var(--plum);
+    border:2px solid var(--plum);
+    box-shadow:none;
+  }
+
+  .btn-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:8px;
+  }
+
+  /* Gift box */
+  .gift-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+  }
+
+  .gift-box{
+    font-size:110px;
+    cursor:pointer;
+    user-select:none;
+    animation:jiggle 0.6s infinite;
+    transition:transform 0.3s ease;
+  }
+
+  .gift-box.opened{
+    animation:popOpen 0.5s ease forwards;
+    cursor:default;
+  }
+
+  @keyframes jiggle{
+    0%,100%{transform:rotate(0deg) translateX(0);}
+    20%{transform:rotate(-6deg) translateX(-3px);}
+    40%{transform:rotate(5deg) translateX(3px);}
+    60%{transform:rotate(-4deg) translateX(-2px);}
+    80%{transform:rotate(3deg) translateX(2px);}
+  }
+
+  @keyframes popOpen{
+    0%{transform:scale(1) rotate(0deg);}
+    40%{transform:scale(1.35) rotate(-8deg);}
+    70%{transform:scale(1.15) rotate(4deg);}
+    100%{transform:scale(1.2) rotate(0deg);}
+  }
+
+  .tap-hint{
+    font-size:14px;
+    color:#8a7690;
+    letter-spacing:0.5px;
+  }
+
+  /* Letter */
+  .letter-card{
+    background:var(--soft-white);
+    border-radius:18px;
+    padding:34px 28px;
+    box-shadow:0 20px 50px rgba(59,36,64,0.15);
+    text-align:left;
+    font-family:'Caveat', cursive;
+    font-size:23px;
+    line-height:1.55;
+    color:#3d2645;
+    max-height:60vh;
+    overflow-y:auto;
+    animation:unfurl 0.7s ease both;
+    border:1px dashed var(--blush);
+  }
+
+  @keyframes unfurl{
+    from{opacity:0; transform:scaleY(0.85) translateY(-10px); transform-origin:top;}
+    to{opacity:1; transform:scaleY(1) translateY(0);}
+  }
+
+  .letter-card p{
+    margin:0 0 16px 0;
+  }
+
+  .signoff{
+    margin-top:6px;
+  }
+
+  .final-gesture{
+    margin-top:30px;
+    font-family:'Fredoka', sans-serif;
+    font-size:17px;
+    color:var(--plum);
+    font-weight:500;
+  }
+
+  .hearts{
+    font-size:13px;
+    margin-top:26px;
+    color:#c8a3ae;
+  }
+
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--blush); border-radius:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .wave, .shake-head, .gift-box{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const app = document.getElementById('app');
+
+const SPOTIFY_URL = "https://open.spotify.com/track/1UNEuG9DYOWiikf00ayr52?si=Cwwj--DtSgC-9Eo8f-JwEA";
+
+function render(html){
+  app.innerHTML = `<div class="page">${html}</div>`;
+}
+
+function goHello(){
+  render(`
+    <div class="emoji-hero wave">👋</div>
+    <h1>Hello Clafa 🤗!!!</h1>
+    <p class="sub">There's something for you...</p>
+    <button onclick="goSurprise()">Heyyyy🤭</button>
+  `);
+}
+
+function goSurprise(){
+  render(`
+    <h1>Here's your surprise 😌</h1>
+    <p class="sub">Two roads. Choose wisely.</p>
+    <div class="btn-row">
+      <button onclick="goGiftReveal()">Where 👀</button>
+      <button class="ghost" onclick="goRefuse()">I don't want it 🙂‍↔️</button>
+    </div>
+  `);
+}
+
+function goRefuse(){
+  render(`
+    <div class="emoji-hero shake-head">🙅🏽</div>
+    <h1>Na-ah ☝🏽</h1>
+    <p class="sub">I don't take no for an answer.</p>
+    <button onclick="goSurprise()">Go back 😪</button>
+  `);
+}
+
+function goGiftReveal(){
+  render(`
+    <div class="gift-wrap">
+      <h1>Tap it 👀</h1>
+      <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+      <p class="tap-hint">it won't stop shaking until you do</p>
+    </div>
+  `);
+}
+
+function openGift(){
+  const box = document.getElementById('giftBox');
+  box.classList.remove('gift-box');
+  box.classList.add('gift-box','opened');
+  box.onclick = null;
+  setTimeout(goLetter, 550);
+}
+
+function goLetter(){
+  render(`
+    <div class="letter-card">
+      <p>Dear Clafa💞,</p>
+      <p>It's a little funny writing this because we've only known each other for about two weeks. Most people would probably say that's too short to know someone well. Maybe they're right. Maybe they're not. But sometimes you don't need years to recognise a genuinely good soul.</p>
+      <p>Since we met, you've left an impression that I honestly didn't expect. In a world where people often pretend to be someone they're not, you've simply been yourself. There's something about your kindness, your energy, and the way you carry yourself that makes conversations with you feel easy. That's surprisingly rare.</p>
+      <p>I wanted you to know that you're appreciated. Not because you try to impress anyone, but because of who you naturally are. Never underestimate the impact your words, your smile, or even your presence can have on someone's day. You might not always realise it, but you have a way of making people feel seen.</p>
+      <p>Life won't always be gentle. There will be days when you question yourself, when things don't go as planned, and when it feels like you're carrying more than you should. On those days, I hope you remember that your worth has never depended on your achievements, other people's opinions, or how perfect you think you have to be. You're enough exactly as you are, while still having all the room in the world to grow.</p>
+      <p>Keep being kind, but don't let people mistake your kindness for weakness. Keep chasing your dreams, even when they seem impossibly far away. Keep laughing loudly, loving deeply, and believing that better days are always worth waiting for.</p>
+      <p>I'm genuinely grateful that a random Instagram message turned into meeting someone like you. The internet can be an absolute circus most days, yet somehow it also introduced me to a friend I truly value.</p>
+      <p>I don't know what the future holds or where life will take us, but I hope you never lose the beautiful parts of yourself that make you... you.</p>
+      <p>Thank you for being such a wonderful person. I hope this letter reminds you that someone out there thinks you're doing better than you give yourself credit for.</p>
+      <p>Take care of yourself, keep your head high, and never stop being the amazing person you've already proven yourself to be.</p>
+      <p class="signoff">Your friend,<br>Gladwin</p>
+    </div>
+
+    <div class="final-gesture">For my final humble gesture;</div>
+    <div class="btn-row">
+      <button onclick="window.open('${SPOTIFY_URL}', '_blank')">Open</button>
+    </div>
+    <div class="hearts">🤍</div>
+  `);
+}
+
+goHello();
+</script>
+
+</body>
+</html>
